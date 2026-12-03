@@ -103,6 +103,22 @@ role_arn = arn:aws:iam::259596320454:role/Admin
 disable_remember_device = false
 disable_sessions = false
 
+[runtimects-mgt]
+name = runtimects-mgt
+oldurl = http://ssodecaf-aws.expedia.com/
+url = https://expediagroup.okta.com/home/amazon_aws/0oabxth5ywMofbFqo357/272
+username = {{ .chezmoi.username }}
+provider = Okta
+mfa = PUSH
+skip_verify = false
+timeout = 0
+aws_urn = urn:amazon:webservices
+aws_session_duration = 3600
+aws_profile = runtimects-mgt
+role_arn = arn:aws:iam::529132248158:role/Admin
+disable_remember_device = false
+disable_sessions = false
+
 [runtimecde-prodp]
 name = runtimecde-prodp
 oldurl = http://ssoexp-aws.expedia.com/
@@ -344,21 +360,6 @@ role_arn = arn:aws:iam::472168774908:role/Admin
 disable_remember_device = false
 disable_sessions = false
 
-[expeso]
-name                    = expeso
-url                     = https://sapps-expediagroup.okta.com/home/amazon_aws/0oa8180uskyvkfUbW357/272
-username                = {{ .chezmoi.username }}
-provider                = Okta
-mfa                     = PUSH
-skip_verify             = false
-timeout                 = 0
-aws_urn                 = urn:amazon:webservices
-aws_session_duration    = 3600
-aws_profile             = expeso
-role_arn                =
-disable_remember_device = false
-disable_sessions        = false
-
 [sea]
 name                    = sea
 url                     = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
@@ -389,8 +390,23 @@ role_arn                =
 disable_remember_device = false
 disable_sessions        = false
 
-[egdp-dev_sso-ha-infra]
-name = egdp-dev_sso-ha-infra
+[expeso]
+name                    = expeso
+url                     = https://sapps-expediagroup.okta.com/home/amazon_aws/0oa8180uskyvkfUbW357/272
+username                = {{ .chezmoi.username }}
+provider                = Okta
+mfa                     = PUSH
+skip_verify             = false
+timeout                 = 0
+aws_urn                 = urn:amazon:webservices
+aws_session_duration    = 3600
+aws_profile             = expeso
+role_arn                =
+disable_remember_device = false
+disable_sessions        = false
+
+[egdp-dev]
+name = egdp-dev-ha-infra
 url = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
 username = {{ .chezmoi.username }}
 provider = Okta
@@ -404,8 +420,53 @@ role_arn = arn:aws:iam::672016901104:role/sso-ha-infra
 disable_remember_device = false
 disable_sessions = false
 
-[egdp-test_sso-ha-infra]
-name = egdp-test_sso-ha-infra
+[egdp-dev-ro]
+name = egdp-dev-ro
+url = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
+username = {{ .chezmoi.username }}
+provider = Okta
+mfa = PUSH
+skip_verify = false
+timeout = 0
+aws_urn = urn:amazon:webservices
+aws_session_duration = 3600
+aws_profile = egdp-dev_sso-ha-infra
+role_arn = arn:aws:iam::672016901104:role/ReadOnly
+disable_remember_device = false
+disable_sessions = false
+
+[egdp-dev-user]
+name = egdp-dev-user
+url = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
+username = {{ .chezmoi.username }}
+provider = Okta
+mfa = PUSH
+skip_verify = false
+timeout = 0
+aws_urn = urn:amazon:webservices
+aws_session_duration = 3600
+aws_profile = egdp-dev_sso-ha-infra
+role_arn = arn:aws:iam::672016901104:role/User
+disable_remember_device = false
+disable_sessions = false
+
+[egdp-test]
+name = egdp-test
+url = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
+username = {{ .chezmoi.username }}
+provider = Okta
+mfa = PUSH
+skip_verify = false
+timeout = 0
+aws_urn = urn:amazon:webservices
+aws_session_duration = 3600
+aws_profile = egdp-test
+role_arn = arn:aws:iam::592318062153:role/sso-ha-infra
+disable_remember_device = false
+disable_sessions = false
+
+[egdp-test-ro]
+name = egdp-test-ro
 url = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
 username = {{ .chezmoi.username }}
 provider = Okta
@@ -415,7 +476,22 @@ timeout = 0
 aws_urn = urn:amazon:webservices
 aws_session_duration = 3600
 aws_profile = egdp-test_sso-ha-infra
-role_arn = arn:aws:iam::592318062153:role/sso-ha-infra
+role_arn = arn:aws:iam::592318062153:role/ReadOnly
+disable_remember_device = false
+disable_sessions = false
+
+[egdp-test-user]
+name = egdp-test-user
+url = https://expediagroup.okta.com/home/amazon_aws/0oa2mb7o2guMuY9lG357/272
+username = {{ .chezmoi.username }}
+provider = Okta
+mfa = PUSH
+skip_verify = false
+timeout = 0
+aws_urn = urn:amazon:webservices
+aws_session_duration = 3600
+aws_profile = egdp-test
+role_arn = arn:aws:iam::592318062153:role/User
 disable_remember_device = false
 disable_sessions = false
 

@@ -46,10 +46,16 @@ teleport-login () {
     case "$1" in
     egtest)
         tp_host=egtest.teleport.sh
+	tp_auth="--auth=okta-test"
         ;;
     egprod|expedialogroup)
         tp_host=expediagroup.teleport.sh
+	tp_auth="--auth=okta-SEA"
         ;;
+    egcde)
+	tp_host=expediagroup.teleport.sh
+	tp_auth="--auth=okta-EXPESO"
+	;;
     runtime-test-east)
         tp_host=teleport.us-east-1.runtime.test.exp-aws.net
         ;;
@@ -98,7 +104,7 @@ teleport-login () {
     #     return 3
     # fi
 
-    tsh login --proxy="$tp_host"
+    tsh login --proxy="$tp_host" $tp_auth
 }
 
 _teleport-login-completions () {
